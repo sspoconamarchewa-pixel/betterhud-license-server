@@ -1,0 +1,138 @@
+:root {
+  --bg: #0f1720;
+  --panel: #17212d;
+  --panel-2: #1f2d3d;
+  --line: #2d4157;
+  --text: #eef3f7;
+  --muted: #9fb0c0;
+  --accent: #e2a33a;
+  --danger: #df5f52;
+  --success: #50c878;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #22344a 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 24px auto 40px;
+}
+
+.hero,
+.grid,
+.card {
+  background: color-mix(in srgb, var(--panel) 90%, black 10%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card {
+  padding: 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input,
+button,
+pre {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+input {
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 12px;
+}
+
+button {
+  background: var(--accent);
+  color: #1d1305;
+  font-weight: 700;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 8px;
+  font-size: 14px;
+}
+
+.logs {
+  display: grid;
+  gap: 10px;
+}
+
+.log-item,
+pre {
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 12px;
+  overflow: auto;
+}
+
+.status-active {
+  color: var(--success);
+}
+
+.status-blocked {
+  color: var(--danger);
+}
+
+.status-pending {
+  color: var(--accent);
+}

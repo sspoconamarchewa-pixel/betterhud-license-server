@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetterHud License Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <h1>BetterHud License Admin</h1>
+        <p>Generowanie kluczy, blokowanie, statusy i logi webhooka w jednym miejscu.</p>
+      </div>
+      <div class="auth-box">
+        <label for="adminToken">Admin token</label>
+        <input id="adminToken" type="password" placeholder="Wpisz token admina" />
+        <button id="saveToken">Zapisz token</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Nowa licencja</h2>
+        <input id="clientName" type="text" placeholder="Nazwa klienta" />
+        <input id="hwid" type="text" placeholder="HWID klienta (opcjonalnie)" />
+        <button id="generateBtn">Wygeneruj klucz</button>
+        <pre id="generateResult"></pre>
+      </article>
+
+      <article class="card">
+        <h2>Status licencji</h2>
+        <input id="lookupKey" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" />
+        <div class="row">
+          <button id="lookupBtn">Sprawdź</button>
+          <button id="blockBtn">Zablokuj</button>
+          <button id="unblockBtn">Odblokuj</button>
+        </div>
+        <pre id="lookupResult"></pre>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Licencje</h2>
+        <button id="refreshLicenses">Odśwież</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Klucz</th>
+            <th>Status</th>
+            <th>HWID</th>
+            <th>Klient</th>
+            <th>Użyta</th>
+            <th>Zablokowana</th>
+          </tr>
+        </thead>
+        <tbody id="licensesTable"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Logi</h2>
+        <button id="refreshLogs">Odśwież</button>
+      </div>
+      <div id="logsList" class="logs"></div>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
